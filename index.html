@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pham Bich Ngoc — Senior Graphic Designer</title>
+<meta name="description" content="Portfolio of Pham Bich Ngoc (Zoune.megumi), Senior Graphic Designer in Ho Chi Minh City: posters, illustration, events, social media, infographics, advertising and packaging.">
+<meta name="theme-color" content="#034e80">
+<meta property="og:title" content="Pham Bich Ngoc — Senior Graphic Designer">
+<meta property="og:description" content="Posters, illustration, social media and packaging for film, entertainment and consumer brands.">
+<meta property="og:image" content="images/brand/portrait.webp">
+<meta property="og:type" content="website">
+<link rel="icon" href="images/brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Oswald:wght@200;300;400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <img class="loader__face" src="images/brand/hello.webp" alt="">
+  <span class="loader__count" id="loaderCount">0</span>
+</div>
+
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top" aria-label="Back to top"><img src="images/brand/wordmark.webp" alt="Portfolio — Zoune.megumi"></a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+  </nav>
+  <button class="nav__toggle" id="menuToggle" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Menu</span></button>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+</div>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <svg class="hero__line" viewBox="0 0 700 200" aria-hidden="true"><path d="M0 150 C 80 120, 150 175, 190 120 S 170 30, 210 25 S 300 60, 330 110 S 420 150, 470 80 S 520 10, 560 40 S 620 120, 700 70"/><circle cx="470" cy="20" r="5"/><circle cx="600" cy="150" r="9"/></svg>
+    <div class="hero__petals" data-depth="-18" aria-hidden="true">
+      <svg viewBox="0 0 400 400"><g transform="translate(14 12)"><path class="petal-shadow" d="M200 200 C 120 80 160 -20 220 10 C 280 40 260 140 200 200 Z M200 200 C 320 130 420 170 390 230 C 360 290 260 260 200 200 Z M200 200 C 230 320 170 400 120 370 C 70 340 120 250 200 200 Z"/></g><path class="petal" d="M200 200 C 120 80 160 -20 220 10 C 280 40 260 140 200 200 Z M200 200 C 320 130 420 170 390 230 C 360 290 260 260 200 200 Z M200 200 C 230 320 170 400 120 370 C 70 340 120 250 200 200 Z"/></svg>
+    </div>
+    <div class="hero__text">
+      <p class="eyebrow" data-reveal>Senior Graphic Designer · <span id="heroYears"></span></p>
+      <h1 class="hero__title" aria-label="Pham Bich Ngoc"><span class="split" data-split>Pham</span> <span class="split" data-split>Bich</span> <span class="split split--accent" data-split>Ngoc</span></h1>
+      <p class="hero__sign" data-reveal>Zoune.megumi</p>
+      <p class="hero__lead" id="heroLead" data-reveal></p>
+      <div class="hero__cta" data-reveal>
+        <a class="btn btn--solid" href="#work">See my work</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero__art">
+      <div class="hero__dots" data-depth="10" aria-hidden="true"></div>
+      <img class="hero__portrait" data-depth="22" src="images/brand/portrait.webp" alt="Illustrated self-portrait of Pham Bich Ngoc" width="1344" height="1400" fetchpriority="high">
+      <div class="badge" data-depth="-30" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><defs><path id="badgeCircle" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs><text><textPath href="#badgeCircle" id="badgeText"></textPath></text></svg>
+        <svg class="badge__star" viewBox="0 0 40 40"><path d="M20 0 C21 14 26 19 40 20 C26 21 21 26 20 40 C19 26 14 21 0 20 C14 19 19 14 20 0 Z"/></svg>
+      </div>
+    </div>
+    <a class="hero__scroll" href="#about" aria-label="Scroll down"><span></span></a>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about__side"><span class="about__vertical">Senior Graphic Designer</span><svg class="about__star" viewBox="0 0 40 40"><path d="M20 0 C21 14 26 19 40 20 C26 21 21 26 20 40 C19 26 14 21 0 20 C14 19 19 14 20 0 Z"/></svg></div>
+    <div class="about__photo" data-reveal>
+      <div class="about__frame"><img src="images/brand/photo.webp" alt="Photo of Pham Bich Ngoc" width="800" height="1200" loading="lazy"></div>
+      <svg class="about__orbit" viewBox="0 0 400 200" aria-hidden="true"><ellipse cx="200" cy="100" rx="190" ry="62" transform="rotate(-14 200 100)"/><ellipse cx="200" cy="100" rx="170" ry="52" transform="rotate(-14 200 100)"/><path class="spark" d="M330 40 c1 8 4 11 12 12 c-8 1 -11 4 -12 12 c-1 -8 -4 -11 -12 -12 c8 -1 11 -4 12 -12z"/><path class="spark" d="M70 150 c1 6 3 8 9 9 c-6 1 -8 3 -9 9 c-1 -6 -3 -8 -9 -9 c6 -1 8 -3 9 -9z"/></svg>
+    </div>
+    <div class="about__body">
+      <h2 class="script" data-reveal>Hello,</h2>
+      <div class="about__hello" id="aboutHello" data-reveal></div>
+      <div class="about__cols">
+        <div data-reveal><h3 class="pill">Education</h3><p id="eduText"></p></div>
+        <div data-reveal><h3 class="pill">Abilities</h3><ul class="plain" id="abilities"></ul></div>
+        <div data-reveal><h3 class="pill">Technical Skills</h3><ul class="tools" id="tools"></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SELECTED WORK STRIP -->
+  <section class="strip" aria-label="Selected work">
+    <div class="strip__head"><h2 class="kicker" data-reveal>Selected work</h2><p class="strip__hint" data-reveal>Drag or swipe →</p></div>
+    <div class="strip__track" id="strip" tabindex="0"></div>
+  </section>
+
+  <!-- CONTENTS -->
+  <section class="contents" id="work">
+    <h2 class="contents__title" aria-label="Contents"><span class="split" data-split>Contents</span></h2>
+    <div class="contents__grid">
+      <img class="contents__art" src="images/brand/chair.webp" alt="" width="1000" height="929" loading="lazy" data-reveal>
+      <ol class="contents__list" id="contentsList"></ol>
+    </div>
+  </section>
+
+  <div class="work-area">
+    <nav class="catbar" id="catbar" aria-label="Work categories"></nav>
+    <div id="categories"></div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <section class="exp" id="experience">
+    <div class="exp__head">
+      <h2 class="section-title" aria-label="Experience"><span class="split" data-split>Experience</span></h2>
+      <p class="exp__since" data-reveal></p>
+    </div>
+    <div class="exp__timeline">
+      <div class="exp__line" aria-hidden="true"><span id="expProgress"></span></div>
+      <ol class="exp__list" id="expList"></ol>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact__inner">
+      <div>
+        <p class="eyebrow eyebrow--light" data-reveal>Contact</p>
+        <h2 class="contact__title"><span class="split" data-split>Thank</span> <span class="split" data-split>you!</span></h2>
+        <p class="contact__lead" data-reveal>Have a poster, a campaign or a package in mind? Let's make it together.</p>
+        <ul class="contact__list" id="contactList"></ul>
+      </div>
+      <div class="contact__art" data-reveal><img src="images/brand/hello.webp" alt="" width="591" height="800" loading="lazy"></div>
+    </div>
+    <footer class="footer"><span id="footerName"></span><a href="#top">Back to top ↑</a></footer>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <button class="lb__close" id="lbClose" aria-label="Close">×</button>
+  <button class="lb__nav lb__prev" id="lbPrev" aria-label="Previous image">‹</button>
+  <figure class="lb__figure"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb__nav lb__next" id="lbNext" aria-label="Next image">›</button>
+</div>
+
+<div class="cursor" id="cursor" aria-hidden="true">View</div>
+<div class="grain" aria-hidden="true"></div>
+
+<script src="js/content.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
