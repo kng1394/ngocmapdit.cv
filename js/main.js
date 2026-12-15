@@ -81,7 +81,7 @@
     $("#sheetTitle").textContent = c.phone;
     $("#sheetCall").href = c.phoneLink;
     $("#sheetZalo").href = c.zaloLink;
-    $("#footerName").textContent = `© ${new Date().getFullYear()} ${S.name} · ngocmapdit.cv`;
+    $("#footerName").textContent = `© ${new Date().getFullYear()} ${S.name} · phambichngoc.cv`;
   }
 
   /* ---------- Side-scrolling row with "more this way" chevrons (.scrollhint > scroller + .more buttons).
@@ -170,7 +170,7 @@
     ["about", "experience"].forEach((id) => {
       const open = panel($(`#${id}Pane`));
       $$(`a[href="#${id}"]`).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); open(); }));
-      if (location.hash === `#${id}`) open(); // shared link like ngocmapdit.cv/#about
+      if (location.hash === `#${id}`) open(); // shared link like phambichngoc.cv/#about
     });
   }
 
