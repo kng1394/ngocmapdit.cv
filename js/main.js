@@ -17,8 +17,8 @@
   const imgSrc = (id, name, small) => `images/work/${id}/${name}${small ? "-sm" : ""}.webp`;
   const workCount = (c) => c.projects.reduce((n, p) => n + p.images.length, 0);
 
-  // Body scroll is locked while the menu, the "See all" viewer or the lightbox is open.
-  const syncLock = () => document.body.classList.toggle("locked", ["#menu", "#viewer", "#lightbox"].some((s) => !$(s).hidden));
+  // Body scroll is locked while the menu, a full-screen panel or the lightbox is open.
+  const syncLock = () => document.body.classList.toggle("locked", $$("#menu, .viewer, #lightbox").some((n) => !n.hidden));
 
   /* ---------- Render ---------- */
   function tile(p, i, caption) {
@@ -84,16 +84,39 @@
     $("#footerName").textContent = `© ${new Date().getFullYear()} ${S.name} · ngocmapdit.cv`;
   }
 
+  /* ---------- Side-scrolling row with "more this way" chevrons (.scrollhint > scroller + .more buttons).
+     Sides judged by the first/last item, not scrollWidth (the scroller padding alone can overflow a few px).
+     Returns the updater: call it after the items change. ---------- */
+  function scrollHint(wrap) {
+    const sc = wrap.firstElementChild;
+    const update = () => {
+      const a = sc.firstElementChild, z = sc.lastElementChild;
+      if (!a) return;
+      const box = sc.getBoundingClientRect();
+      wrap.classList.toggle("can-prev", a.getBoundingClientRect().left < box.left - 1);
+      wrap.classList.toggle("can-next", z.getBoundingClientRect().right > box.right + 1);
+    };
+    sc.addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    document.fonts.ready.then(update); // tab widths change once Oswald has loaded
+    $$(".more", wrap).forEach((b) => b.addEventListener("click", () =>
+      sc.scrollBy({ left: b.dataset.dir * sc.clientWidth * 0.6, behavior: reduceMotion ? "auto" : "smooth" })));
+    return update;
+  }
+
   /* ---------- Work tabs ---------- */
   let currentCat = 0;
   function workTabs() {
     const bar = $("#tabs"), tabs = $$(".tab", bar), grid = $("#workGrid"), panel = $("#workPanel"), seeAll = $("#seeAll");
+    const tabsHint = scrollHint($("#tabbar")), stripHint = scrollHint($("#workStrip")); // strip scrolls on phones only
     const show = (k, focus) => {
       currentCat = k;
       const c = S.categories[k];
       tabs.forEach((t, j) => { t.setAttribute("aria-selected", j === k); t.tabIndex = j === k ? 0 : -1; });
       panel.setAttribute("aria-labelledby", tabs[k].id);
       grid.replaceChildren(...featured(c).map(([p, i], n) => { const t = tile(p, i, true); t.style.setProperty("--d", `${n * 70}ms`); return t; }));
+      grid.scrollLeft = 0;
+      stripHint();
       const total = workCount(c);
       seeAll.hidden = total <= FEATURED;
       seeAll.innerHTML = `See all ${total} ${esc(c.title)} works <span aria-hidden="true">→</span>`;
@@ -109,13 +132,53 @@
       show((keys[e.key] + tabs.length) % tabs.length, true);
     });
     show(0);
+    tabsHint();
+  }
+
+  /* ---------- Full-screen panel ("See all", About, Experience): close button, Esc, focus trap.
+     Returns open(). ---------- */
+  function panel(box, onClose) {
+    const body = $(".viewer__body", box), closeBtn = $(".viewer__close", box);
+    let opener = null;
+    const close = () => {
+      box.hidden = true;
+      if (onClose) onClose();
+      syncLock();
+      if (opener) opener.focus({ preventScroll: true });
+    };
+    closeBtn.addEventListener("click", close);
+    addEventListener("keydown", (e) => {
+      if (box.hidden || e.defaultPrevented || !$("#lightbox").hidden) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "Tab") { // keep focus inside
+        const f = $$("button, a[href]", box), first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    return () => {
+      opener = document.activeElement;
+      box.hidden = false;
+      body.scrollTop = 0;
+      syncLock();
+      closeBtn.focus();
+    };
+  }
+
+  /* ---------- About / Experience: menu links open their panel instead of scrolling ---------- */
+  function infoPanels() {
+    ["about", "experience"].forEach((id) => {
+      const open = panel($(`#${id}Pane`));
+      $$(`a[href="#${id}"]`).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); open(); }));
+      if (location.hash === `#${id}`) open(); // shared link like ngocmapdit.cv/#about
+    });
   }
 
   /* ---------- "See all": every work of the current category ---------- */
   function viewer() {
-    const box = $("#viewer"), body = $("#viewerBody");
-    let opener = null;
-    const open = () => {
+    const body = $("#viewerBody");
+    const show = panel($("#viewer"), () => body.replaceChildren());
+    $("#seeAll").addEventListener("click", () => {
       const c = S.categories[currentCat];
       $("#viewerTitle").innerHTML = `${esc(c.title)} <small>${plural(c.projects.length, "project")} · ${plural(workCount(c), "work")}</small>`;
       body.replaceChildren(...c.projects.map((p) => {
@@ -130,28 +193,7 @@
         art.append(gal);
         return art;
       }));
-      opener = document.activeElement;
-      box.hidden = false;
-      body.scrollTop = 0;
-      syncLock();
-      $("#viewerClose").focus();
-    };
-    const close = () => {
-      box.hidden = true;
-      body.replaceChildren();
-      syncLock();
-      if (opener) opener.focus({ preventScroll: true });
-    };
-    $("#seeAll").addEventListener("click", open);
-    $("#viewerClose").addEventListener("click", close);
-    addEventListener("keydown", (e) => {
-      if (box.hidden || e.defaultPrevented || !$("#lightbox").hidden) return;
-      if (e.key === "Escape") close();
-      else if (e.key === "Tab") { // keep focus inside
-        const f = $$("button", box), first = f[0], last = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-      }
+      show();
     });
   }
 
@@ -217,7 +259,7 @@
         if (e.isIntersecting) links.forEach((a, k) => a.classList.toggle("is-active", k === e.target.id));
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    $$("#top, #about, #work, #experience, #contact").forEach((s) => spy.observe(s));
+    $$("#top, #work, #contact").forEach((s) => spy.observe(s));
   }
 
   /* ---------- "#work" links: land so the tabs, the pieces and "See all" are all on screen ---------- */
@@ -248,25 +290,6 @@
     panel.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
     addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) set(false); });
     matchMedia("(min-width: 761px)").addEventListener("change", (m) => { if (m.matches) set(false); });
-  }
-
-  /* ---------- Mouse parallax in the hero ---------- */
-  function heroParallax() {
-    if (reduceMotion || !finePointer) return;
-    const hero = $(".hero"), layers = $$("[data-depth]", hero);
-    let tx = 0, ty = 0, x = 0, y = 0, running = false;
-    const step = () => {
-      x += (tx - x) * 0.08; y += (ty - y) * 0.08;
-      layers.forEach((l) => { const d = +l.dataset.depth; l.style.transform = `translate3d(${x * d}px, ${y * d}px, 0)`; });
-      running = Math.abs(tx - x) > 0.001 || Math.abs(ty - y) > 0.001;
-      if (running) requestAnimationFrame(step);
-    };
-    hero.addEventListener("pointermove", (e) => {
-      const r = hero.getBoundingClientRect();
-      tx = (e.clientX - r.left) / r.width - 0.5;
-      ty = (e.clientY - r.top) / r.height - 0.5;
-      if (!running) { running = true; requestAnimationFrame(step); }
-    });
   }
 
   /* ---------- Tile tilt + "View" cursor bubble (mouse only) ---------- */
@@ -353,7 +376,7 @@
   function trail() {
     const main = $("main"), svg = $("#trail"), path = $("#trailPath"), tip = $("#trailTip"), ink = $("#trailInk");
     const SKIP = ".trail, .hero__petals, .hero__dots, .marquee";
-    const BOX = "img, .split, .tile, .btn, .tabs button, .pill, .tools b, .badge, .about__star, .hero__scroll";
+    const BOX = "img, .split, .tile, .btn, .tabs button, .badge, .hero__scroll";
     let marks = [], total = 0, len = 0, goal = 0, raf = 0, started = false;
 
     // Reveal animations move things with translateY: measure where they come to rest.
@@ -387,7 +410,6 @@
         for (const r of range.getClientRects()) add(r, p);
       }
       $$(BOX, main).forEach((n) => { if (!n.closest(SKIP)) add(n.getBoundingClientRect(), n); });
-      add($(".about__art").getBoundingClientRect(), $(".about__photo")); // whole photo block incl. the orbit rings
       add($(".marquee").getBoundingClientRect(), main, true);
       return out;
     }
@@ -571,10 +593,10 @@
   workJump();
   nav();
   menu();
-  heroParallax();
   tilesFx();
-  lightbox(); // before viewer(): its Escape handler must run first
+  lightbox(); // before the panels: its Escape handler must run first
   viewer();
+  infoPanels();
   contactLinks();
   const startTrail = trail();
   loader(() => { startReveal(); startTrail(); });
