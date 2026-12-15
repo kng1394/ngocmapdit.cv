@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pham Bich Ngoc — Senior Graphic Designer</title>
-<meta name="description" content="Portfolio of Pham Bich Ngoc (Zoune.megumi), Senior Graphic Designer in Ho Chi Minh City: posters, illustration, events, social media, infographics, advertising and packaging.">
+<meta name="description" content="Portfolio of Pham Bich Ngoc (zoune.megumi), Senior Graphic Designer in Ho Chi Minh City: posters, illustration, events, social media, infographics, advertising and packaging.">
 <meta name="theme-color" content="#034e80">
 <meta property="og:title" content="Pham Bich Ngoc — Senior Graphic Designer">
-<meta property="og:description" content="Posters, illustration, social media and packaging for film, entertainment and consumer brands.">
+<meta property="og:description" content="Key art, illustration, social campaigns and packaging design for film, entertainment and brands.">
 <meta property="og:image" content="images/brand/portrait.webp">
 <meta property="og:type" content="website">
 <link rel="icon" href="images/brand/favicon.svg" type="image/svg+xml">
@@ -26,7 +26,7 @@
 </div>
 
 <header class="nav" id="nav">
-  <a class="nav__brand" href="#top" aria-label="Back to top"><img src="images/brand/wordmark.webp" alt="Portfolio — Zoune.megumi"></a>
+  <a class="nav__brand" href="#top" aria-label="Back to top"><img src="images/brand/wordmark.webp" alt="Portfolio — zoune.megumi"></a>
   <nav class="nav__links" aria-label="Main">
     <a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
   </nav>
@@ -38,16 +38,25 @@
 </div>
 
 <main>
+  <!-- Thin line drawn down the whole page as you scroll; path built in main.js from the layout -->
+  <svg class="trail" id="trail" aria-hidden="true">
+    <defs><linearGradient id="trailInk" gradientUnits="userSpaceOnUse" x1="0" x2="0"><stop offset="0" style="stop-color: var(--navy)"/><stop offset="1" style="stop-color: var(--mustard)"/></linearGradient></defs>
+    <path id="trailPath"/><circle id="trailTip" r="4.5"/>
+  </svg>
+
   <!-- HERO -->
   <section class="hero" id="top">
-    <svg class="hero__line" viewBox="0 0 700 200" aria-hidden="true"><path d="M0 150 C 80 120, 150 175, 190 120 S 170 30, 210 25 S 300 60, 330 110 S 420 150, 470 80 S 520 10, 560 40 S 620 120, 700 70"/><circle cx="470" cy="20" r="5"/><circle cx="600" cy="150" r="9"/></svg>
     <div class="hero__petals" data-depth="-18" aria-hidden="true">
-      <svg viewBox="0 0 400 400"><g transform="translate(14 12)"><path class="petal-shadow" d="M200 200 C 120 80 160 -20 220 10 C 280 40 260 140 200 200 Z M200 200 C 320 130 420 170 390 230 C 360 290 260 260 200 200 Z M200 200 C 230 320 170 400 120 370 C 70 340 120 250 200 200 Z"/></g><path class="petal" d="M200 200 C 120 80 160 -20 220 10 C 280 40 260 140 200 200 Z M200 200 C 320 130 420 170 390 230 C 360 290 260 260 200 200 Z M200 200 C 230 320 170 400 120 370 C 70 340 120 250 200 200 Z"/></svg>
+      <svg viewBox="0 0 400 400">
+        <defs><path id="petal" d="M200 200 C 135 120 150 20 200 20 C 250 20 265 120 200 200 Z"/></defs>
+        <g class="petal-shadow" transform="translate(12 10)"><use href="#petal"/><use href="#petal" transform="rotate(120 200 200)"/><use href="#petal" transform="rotate(240 200 200)"/></g>
+        <g class="petal"><use href="#petal"/><use href="#petal" transform="rotate(120 200 200)"/><use href="#petal" transform="rotate(240 200 200)"/></g>
+      </svg>
     </div>
     <div class="hero__text">
       <p class="eyebrow" data-reveal>Senior Graphic Designer · <span id="heroYears"></span></p>
       <h1 class="hero__title" aria-label="Pham Bich Ngoc"><span class="split" data-split>Pham</span> <span class="split" data-split>Bich</span> <span class="split split--accent" data-split>Ngoc</span></h1>
-      <p class="hero__sign" data-reveal>Zoune.megumi</p>
+      <p class="hero__sign" data-reveal>zoune.megumi</p>
       <p class="hero__lead" id="heroLead" data-reveal></p>
       <div class="hero__cta" data-reveal>
         <a class="btn btn--solid" href="#work">See my work</a>
@@ -56,7 +65,7 @@
     </div>
     <div class="hero__art">
       <div class="hero__dots" data-depth="10" aria-hidden="true"></div>
-      <img class="hero__portrait" data-depth="22" src="images/brand/portrait.webp" alt="Illustrated self-portrait of Pham Bich Ngoc" width="1344" height="1400" fetchpriority="high">
+      <img class="hero__portrait" data-depth="22" src="images/brand/portrait.webp" alt="Illustrated self-portrait of Pham Bich Ngoc" width="1444" height="1400" fetchpriority="high">
       <div class="badge" data-depth="-30" aria-hidden="true">
         <svg viewBox="0 0 200 200"><defs><path id="badgeCircle" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs><text><textPath href="#badgeCircle" id="badgeText"></textPath></text></svg>
         <svg class="badge__star" viewBox="0 0 40 40"><path d="M20 0 C21 14 26 19 40 20 C26 21 21 26 20 40 C19 26 14 21 0 20 C14 19 19 14 20 0 Z"/></svg>
@@ -70,40 +79,51 @@
   <!-- ABOUT -->
   <section class="about" id="about">
     <div class="about__side"><span class="about__vertical">Senior Graphic Designer</span><svg class="about__star" viewBox="0 0 40 40"><path d="M20 0 C21 14 26 19 40 20 C26 21 21 26 20 40 C19 26 14 21 0 20 C14 19 19 14 20 0 Z"/></svg></div>
-    <div class="about__photo" data-reveal>
-      <div class="about__frame"><img src="images/brand/photo.webp" alt="Photo of Pham Bich Ngoc" width="800" height="1200" loading="lazy"></div>
-      <svg class="about__orbit" viewBox="0 0 400 200" aria-hidden="true"><ellipse cx="200" cy="100" rx="190" ry="62" transform="rotate(-14 200 100)"/><ellipse cx="200" cy="100" rx="170" ry="52" transform="rotate(-14 200 100)"/><path class="spark" d="M330 40 c1 8 4 11 12 12 c-8 1 -11 4 -12 12 c-1 -8 -4 -11 -12 -12 c8 -1 11 -4 12 -12z"/><path class="spark" d="M70 150 c1 6 3 8 9 9 c-6 1 -8 3 -9 9 c-1 -6 -3 -8 -9 -9 c6 -1 8 -3 9 -9z"/></svg>
+    <div class="about__photo">
+      <!-- coral block, white frame, orbit rings + sparks: vector paths taken from the PDF (page 3) -->
+      <svg class="about__art" viewBox="0 0 392.5 335.5" role="img" aria-label="Photo of Pham Bich Ngoc">
+        <defs>
+          <clipPath id="aboutClip"><path d="M266.3 331.1L89.5 331.1L89.5 63.7C89.5 40.2 108.6 21.1 132 21.1L308.9 21.1L308.9 288.6C308.9 312.1 289.8 331.1 266.3 331.1Z"/></clipPath>
+          <!-- PDF clip for the rings: hides their back half (the part crossing the face) so they pass behind the photo -->
+          <clipPath id="ringClip"><path d="M308.8 69.6L308.8 169.3L89.5 254.9L89.5 117.4L-3.2 160.2L4.7 369.2L388.7 404.2L397.8 69.6Z"/></clipPath>
+        </defs>
+        <path class="about__block" d="M244.6 331.5L72.4 331.5L72.4 56.3C72.4 27.4 95.8 4 124.6 4L296 4L296 280.1C296 308.5 273 331.5 244.6 331.5Z"/>
+        <image href="images/brand/photo.webp" x="24.4" y="-92.2" width="349.6" height="524.4" clip-path="url(#aboutClip)"/>
+        <path class="about__lines" stroke-width="5" d="M266.3 331.1L89.5 331.1L89.5 63.7C89.5 40.2 108.6 21.1 132 21.1L308.9 21.1L308.9 288.6C308.9 312.1 289.8 331.1 266.3 331.1Z"/>
+        <g class="about__lines" clip-path="url(#ringClip)">
+          <path stroke-width="3.4" d="M377.6 144.4C388.5 176.4 316.1 229.9 216 264.1C115.8 298.3 25.8 300.1 14.9 268.1C4 236.2 76.4 182.6 176.5 148.5C276.7 114.3 366.7 112.5 377.6 144.4Z"/>
+          <path stroke-width="2" d="M362.2 110.5C379.1 139.7 318.4 206.3 226.8 259.2C135.1 312.1 47.2 331.3 30.3 302.1C13.4 272.9 74 206.3 165.7 153.4C257.4 100.5 345.3 81.3 362.2 110.5Z"/>
+        </g>
+        <g class="about__sparks">
+          <path d="M334.8 106C334.8 106 318.4 104.2 314.4 100.4C310.3 96.6 308.9 80.3 308.9 80.3C308.8 81.4 307.7 95.6 303.6 100.3C299.3 105.1 282.9 105.8 282.9 105.8C282.9 105.8 298.5 107.1 302.9 112C307 116.7 308.8 130.5 308.9 131.7C308.9 131.7 311.3 115.8 315.4 112C319.5 108.2 334.8 106 334.8 106Z"/>
+          <path d="M380.9 178.8C380.9 178.8 370 178.8 367.1 177C364.1 175.1 362.3 165.9 362.3 165.9C362.3 166.5 362.4 174.6 359.9 177.6C357.3 180.6 346.5 182 346.5 182C346.5 182 356.9 181.8 360.1 184.3C363.1 186.7 365 194.4 365.1 195.1C365.1 195.1 365.9 185.9 368.4 183.5C370.9 181.1 380.9 178.8 380.9 178.8Z"/>
+          <path d="M81 299.7C81 299.7 73.3 291.8 72.7 288.4C72 285 77.3 277.3 77.3 277.3C76.9 277.7 71.1 283.4 67.2 283.7C63.2 283.9 54.7 277.1 54.7 277.1C54.7 277.1 62.1 284.5 62.5 288.5C62.9 292.3 58.7 299.1 58.3 299.6C58.3 299.6 65.4 293.7 68.9 293.9C72.4 294 81 299.7 81 299.7Z"/>
+        </g>
+      </svg>
     </div>
     <div class="about__body">
       <h2 class="script" data-reveal>Hello,</h2>
       <div class="about__hello" id="aboutHello" data-reveal></div>
       <div class="about__cols">
         <div data-reveal><h3 class="pill">Education</h3><p id="eduText"></p></div>
-        <div data-reveal><h3 class="pill">Abilities</h3><ul class="plain" id="abilities"></ul></div>
+        <div data-reveal><h3 class="pill">Expertise</h3><ul class="plain" id="expertise"></ul></div>
         <div data-reveal><h3 class="pill">Technical Skills</h3><ul class="tools" id="tools"></ul></div>
       </div>
     </div>
   </section>
 
-  <!-- SELECTED WORK STRIP -->
-  <section class="strip" aria-label="Selected work">
-    <div class="strip__head"><h2 class="kicker" data-reveal>Selected work</h2><p class="strip__hint" data-reveal>Drag or swipe →</p></div>
-    <div class="strip__track" id="strip" tabindex="0"></div>
-  </section>
-
-  <!-- CONTENTS -->
-  <section class="contents" id="work">
-    <h2 class="contents__title" aria-label="Contents"><span class="split" data-split>Contents</span></h2>
-    <div class="contents__grid">
-      <img class="contents__art" src="images/brand/chair.webp" alt="" width="1000" height="929" loading="lazy" data-reveal>
-      <ol class="contents__list" id="contentsList"></ol>
+  <!-- WORK: one tab per category, a few pieces each; "See all" opens the full set -->
+  <section class="work" id="work">
+    <div class="work__head">
+      <p class="eyebrow" data-reveal>Selected work</p>
+      <h2 class="section-title" aria-label="Work"><span class="split" data-split>Work</span></h2>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Work categories"></div>
+    <div class="work__panel" id="workPanel" role="tabpanel" tabindex="-1">
+      <div class="work__grid" id="workGrid"></div>
+      <button class="btn" type="button" id="seeAll"></button>
     </div>
   </section>
-
-  <div class="work-area">
-    <nav class="catbar" id="catbar" aria-label="Work categories"></nav>
-    <div id="categories"></div>
-  </div>
 
   <!-- EXPERIENCE -->
   <section class="exp" id="experience">
@@ -111,10 +131,7 @@
       <h2 class="section-title" aria-label="Experience"><span class="split" data-split>Experience</span></h2>
       <p class="exp__since" data-reveal></p>
     </div>
-    <div class="exp__timeline">
-      <div class="exp__line" aria-hidden="true"><span id="expProgress"></span></div>
-      <ol class="exp__list" id="expList"></ol>
-    </div>
+    <ol class="exp__list" id="expList"></ol>
   </section>
 
   <!-- CONTACT -->
@@ -122,8 +139,8 @@
     <div class="contact__inner">
       <div>
         <p class="eyebrow eyebrow--light" data-reveal>Contact</p>
-        <h2 class="contact__title"><span class="split" data-split>Thank</span> <span class="split" data-split>you!</span></h2>
-        <p class="contact__lead" data-reveal>Have a poster, a campaign or a package in mind? Let's make it together.</p>
+        <h2 class="contact__title" aria-label="Let's work together."><span class="split" data-split>Let's</span> <span class="split" data-split>work</span> <span class="split" data-split>together.</span></h2>
+        <p class="contact__lead" data-reveal>Have a poster, a campaign or a package in mind? Drop me a line.</p>
         <ul class="contact__list" id="contactList"></ul>
       </div>
       <div class="contact__art" data-reveal><img src="images/brand/hello.webp" alt="" width="591" height="800" loading="lazy"></div>
@@ -132,12 +149,32 @@
   </section>
 </main>
 
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle" hidden>
+  <header class="viewer__bar">
+    <h2 class="viewer__title" id="viewerTitle"></h2>
+    <button class="viewer__close" id="viewerClose" type="button" aria-label="Close">×</button>
+  </header>
+  <div class="viewer__body" id="viewerBody"></div>
+</div>
+
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
   <button class="lb__close" id="lbClose" aria-label="Close">×</button>
   <button class="lb__nav lb__prev" id="lbPrev" aria-label="Previous image">‹</button>
   <figure class="lb__figure"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
   <button class="lb__nav lb__next" id="lbNext" aria-label="Next image">›</button>
 </div>
+
+<!-- Tapping the phone number: call (touch devices) / Zalo / copy (mouse devices) -->
+<dialog class="sheet" id="phoneSheet" aria-labelledby="sheetTitle">
+  <div class="sheet__inner">
+    <p class="sheet__label">Phone</p>
+    <p class="sheet__title" id="sheetTitle"></p>
+    <a class="sheet__btn sheet__btn--solid" id="sheetCall">Call</a>
+    <a class="sheet__btn sheet__btn--zalo" id="sheetZalo" target="_blank" rel="noopener">Chat on Zalo</a>
+    <button class="sheet__btn" id="sheetCopy" type="button" data-copied="Copied ✓">Copy number</button>
+    <button class="sheet__cancel" id="sheetCancel" type="button">Cancel</button>
+  </div>
+</dialog>
 
 <div class="cursor" id="cursor" aria-hidden="true">View</div>
 <div class="grain" aria-hidden="true"></div>

@@ -5,21 +5,22 @@
 */
 window.SITE = {
   name: "Pham Bich Ngoc",
-  nickname: "Zoune.megumi",
+  nickname: "zoune.megumi",
   role: "Senior Graphic Designer",
   location: "Ho Chi Minh City, Vietnam",
   since: 2012,
-  tagline: "Posters, illustration, social media and packaging for film, entertainment and consumer brands.",
+  tagline: "Key art, illustration, social campaigns and packaging design for film, entertainment and brands.",
   hello: [
-    "My name is Pham Bich Ngoc and I'm a graphic designer.",
-    "This portfolio contains all of my designs and arts. Hope you will find something interesting here.",
-    "Thanks so much for your consideration!"
+    "I'm Pham Bich Ngoc, a graphic designer trained at the Ho Chi Minh City University of Fine Arts.",
+    "I turn stories into images people stop to look at: film posters, illustrations, social content and packaging.",
+    "Have a project in mind? I'd love to hear about it."
   ],
 
   contact: {
     email: "pbn.3222@gmail.com",
     phone: "0937 69 3534",
     phoneLink: "tel:+84937693534",
+    zaloLink: "https://zalo.me/0937693534",
     facebook: { handle: "zoune.megumi", url: "https://www.facebook.com/zoune.megumi" },
     instagram: { handle: "zoune_megumi", url: "https://www.instagram.com/zoune_megumi" }
   },
@@ -30,7 +31,7 @@ window.SITE = {
     major: "Major: Graphic Design"
   },
 
-  abilities: ["Hand & Wacom Draw", "Graphic Design", "Layout", "Photography & Retouch", "Branding"],
+  expertise: ["Hand-drawn & Digital Illustration", "Key Art & Poster Design", "Layout & Editorial Design", "Photo Retouching & Compositing", "Brand Identity & Campaign Visuals"],
   tools: [
     { short: "Ai", name: "Illustrator" },
     { short: "Ps", name: "Photoshop" },
@@ -49,14 +50,8 @@ window.SITE = {
     { years: "2012 — 2014", role: "Graphic Designer", company: "CROP Creative" }
   ],
 
-  // Works shown in the draggable "Selected work" strip: [project id, image name]
-  highlights: [
-    ["em-va-trinh", "02"], ["tai-sinh", "01"], ["biet-thu-den-long", "01"], ["thoi-hoa-dai", "02"],
-    ["wedding-cards", "02"], ["ha-ba-hoi-comic", "08"], ["casting-call", "04"],
-    ["galaxy-play-illustration", "06"], ["shark-tank-social", "02"], ["nestle", "01"],
-    ["everboards", "09"], ["tiem-banh-hat-tieu", "02"]
-  ],
-
+  // Each category is one tab. The tab shows 6 pieces: the 1st image of every project,
+  // then the 2nd, and so on. "See all" opens every image of the category.
   categories: [
     {
       id: "poster", title: "Poster",
