@@ -375,7 +375,7 @@
      beside the Contact label. Rebuilt whenever the layout changes. Returns start(). */
   function trail() {
     const main = $("main"), svg = $("#trail"), path = $("#trailPath"), tip = $("#trailTip"), ink = $("#trailInk");
-    const SKIP = ".trail, .hero__petals, .hero__dots, .marquee";
+    const SKIP = ".trail, .hero__petals, .marquee";
     const BOX = "img, .split, .tile, .btn, .tabs button, .badge, .hero__scroll";
     let marks = [], total = 0, len = 0, goal = 0, raf = 0, started = false;
 
