@@ -1,5 +1,6 @@
 /* ============ Tokens (colors taken from the PDF portfolio) ============ */
 :root {
+  color-scheme: only light; /* block browser auto-dark (Chrome/Coc Coc on Android) */
   --navy: #034e80;
   --navy-deep: #023a60;
   --mustard: #e3c774;
