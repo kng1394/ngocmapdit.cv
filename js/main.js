@@ -154,7 +154,7 @@
       if (e.key === "Escape") close();
       else if (e.key === "Tab") { // keep focus inside
         const f = $$("button, a[href]", box), first = f[0], last = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === box)) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
@@ -163,7 +163,7 @@
       box.hidden = false;
       body.scrollTop = 0;
       syncLock();
-      closeBtn.focus();
+      box.focus({ preventScroll: true });
     };
   }
 

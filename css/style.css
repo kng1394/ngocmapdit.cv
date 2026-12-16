@@ -198,7 +198,7 @@ main { position: relative; }
 /* ============ About ============ */
 .about { --gap: clamp(28px, 5vw, 80px); display: grid; grid-template-columns: 110px 1fr 1.2fr; gap: var(--gap); align-items: center; padding: clamp(80px, 10vw, 140px) var(--pad) clamp(80px, 10vw, 140px) 0; background: var(--paper); overflow: clip; }
 .about__side { position: relative; z-index: 1; align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 30px; padding-left: 18px; }
-.about__vertical { writing-mode: vertical-rl; transform: rotate(180deg); font: 300 clamp(28px, 3.6vw, 46px)/1 var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--navy); border-left: 1.5px solid var(--navy); padding-left: 16px; }
+.about__vertical { writing-mode: vertical-rl; transform: rotate(180deg); font: 300 clamp(24px, 2.8vw, 38px)/1 var(--display); letter-spacing: .18em; text-transform: uppercase; color: var(--navy); border-left: 1.5px solid var(--navy); padding-left: 16px; }
 .about__star { width: 46px; fill: var(--navy); animation: spin 12s linear infinite; }
 /* photo block as in the PDF (white rings need the mustard behind them). The mustard band is ::before, oversized
    and clipped by .about (overflow: clip): desktop = page left edge to half the gap after the photo, full height. */
@@ -268,7 +268,7 @@ main { position: relative; }
 .tile:hover .tile__cap, .tile:focus-visible .tile__cap { opacity: 1; transform: none; }
 
 /* ============ Full-screen panels: "See all" viewer, About, Experience ============ */
-.viewer { position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; background: var(--paper); animation: viewerIn .5s var(--ease); }
+.viewer { position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; background: var(--paper); animation: viewerIn .5s var(--ease); outline: none; }
 .viewer[hidden] { display: none; }
 @keyframes viewerIn { from { opacity: 0; transform: translateY(40px); } }
 .viewer__bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px var(--pad); border-bottom: 1px solid var(--line); background: rgba(255, 253, 246, .9); }
@@ -279,7 +279,7 @@ main { position: relative; }
 .viewer__body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: clamp(30px, 5vw, 60px) var(--pad); display: grid; align-content: start; gap: clamp(50px, 7vw, 90px); }
 /* About / Experience panels: the section fills the panel and keeps its own padding + colours */
 .pane .viewer__body { display: block; padding: 0; }
-.pane section { min-height: 100%; padding-top: clamp(40px, 6vw, 90px); padding-bottom: clamp(50px, 7vw, 100px); }
+.pane section { min-height: 100%; padding-top: clamp(32px, 4.5vw, 64px); padding-bottom: clamp(40px, 5vw, 72px); }
 .project__head { display: flex; justify-content: space-between; align-items: end; gap: 20px; padding-bottom: 18px; margin-bottom: 26px; border-bottom: 1px solid var(--line); }
 .project__type { font: var(--label); letter-spacing: .3em; text-transform: uppercase; color: var(--coral); }
 .project__title { margin-top: 6px; font: 400 var(--fs-h3)/1.1 var(--display); letter-spacing: .04em; text-transform: uppercase; color: var(--navy); }
@@ -305,7 +305,7 @@ main { position: relative; }
 
 /* ============ Experience ============ */
 .exp { padding: clamp(70px, 9vw, 120px) var(--pad); background: #fff; }
-.exp__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 40px; margin-bottom: clamp(30px, 4vw, 50px); }
+.exp__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; text-align: center; gap: 10px 40px; margin-bottom: clamp(30px, 4vw, 50px); }
 .exp__since { max-width: 400px; font-size: var(--fs-lead); color: var(--muted); text-wrap: balance; }
 .nowrap { white-space: nowrap; }
 /* Timeline (see timeline() in main.js): line down the middle, entries alternate left / right */
@@ -429,6 +429,7 @@ main { position: relative; }
   .strip .more { top: 50%; bottom: auto; padding: 8px; transform: translateY(-50%); }
   .tile__cap { display: none; }
   /* Timeline: one column, line down the left edge */
+  .exp__head { justify-content: flex-start; text-align: left; }
   .exp__list { grid-template-columns: 1fr; }
   .exp__list li:nth-child(n) { grid-column: 1; grid-row: auto; padding: 0 0 26px 34px; text-align: left; }
   .exp__list li:nth-child(n) .exp__dot { left: 2px; right: auto; }
