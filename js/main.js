@@ -52,7 +52,6 @@
   }
 
   function render() {
-    $("#heroYears").textContent = `Since ${S.since}`;
     $("#heroLead").textContent = S.tagline;
     $("#badgeText").textContent = `${S.role} ✦ Since ${S.since} ✦ `;
 
@@ -68,8 +67,10 @@
       `<button class="tab" type="button" role="tab" id="tab-${c.id}" aria-controls="workPanel" aria-selected="false" tabindex="-1">${esc(c.title)}<sup>${workCount(c)}</sup></button>`).join("");
 
     $(".exp__since").innerHTML = `Since ${esc(S.since)}: from creative agencies to <span class="nowrap">e-commerce</span>, media and streaming.`;
+    // --r = grid row: desktop items span 2 rows, one row apart, so left/right entries interlock.
+    // The dot stays outside the reveal wrapper so it never drifts off the line.
     $("#expList").innerHTML = S.experience.map((e, k) =>
-      `<li data-reveal style="--d:${(k % 4) * 80}ms"><p class="exp__years">${esc(e.years)}</p><p class="exp__company">${esc(e.company)}</p><p class="exp__role">${esc(e.role)}</p></li>`).join("");
+      `<li style="--r:${k + 1}"><span class="exp__dot" aria-hidden="true"></span><div data-reveal><p class="exp__years">${esc(e.years)}</p><p class="exp__company">${esc(e.company)}</p><p class="exp__role">${esc(e.role)}</p></div></li>`).join("");
 
     const c = S.contact;
     const row = (label, value, href, attrs = "") => `<li data-reveal><a href="${esc(href)}" ${attrs}><small>${label}</small><span>${esc(value)}</span><em>Copied</em></a></li>`;
@@ -119,7 +120,8 @@
       stripHint();
       const total = workCount(c);
       seeAll.hidden = total <= FEATURED;
-      seeAll.innerHTML = `See all ${total} ${esc(c.title)} works <span aria-hidden="true">→</span>`;
+      seeAll.innerHTML = `See all <span aria-hidden="true">→</span>`;
+      seeAll.setAttribute("aria-label", `See all ${total} ${c.title} works`); // screen readers still hear what opens
       const t = tabs[k];
       bar.scrollTo({ left: t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" });
       if (focus) t.focus();
@@ -369,6 +371,29 @@
     }, { passive: true });
   }
 
+  /* ---------- Drawn lines (trail + timeline) ---------- */
+  // Smooth curve through points (Catmull-Rom -> cubic Bézier).
+  const smooth = (p) => {
+    let d = `M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}`;
+    for (let i = 0; i < p.length - 1; i++) {
+      const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
+      d += `C${(b[0] + (c[0] - a[0]) / 6).toFixed(1)} ${(b[1] + (c[1] - a[1]) / 6).toFixed(1)} ${(c[0] - (e[0] - b[0]) / 6).toFixed(1)} ${(c[1] - (e[1] - b[1]) / 6).toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)}`;
+    }
+    return d;
+  };
+  // For a path running downwards: y -> how much of it to draw so its furthest point reaches y.
+  const lengthAtY = (path, total) => {
+    const marks = [];
+    let maxY = 0;
+    for (let d = 0; d <= total; d += 12) { maxY = Math.max(maxY, path.getPointAtLength(d).y); marks.push([d, maxY]); }
+    marks.push([total, Infinity]);
+    return (y) => {
+      let lo = 0, hi = marks.length - 1;
+      while (lo < hi) { const mid = (lo + hi) >> 1; if (marks[mid][1] >= y) hi = mid; else lo = mid + 1; }
+      return marks[lo][0];
+    };
+  };
+
   /* ---------- Trail: one thin line drawn down the page as you scroll ----------
      Built from the real layout: it runs down an empty side margin ("lane"), crosses the page
      only through empty horizontal gaps (as a soft wave), never over text or images, and ends
@@ -377,7 +402,7 @@
     const main = $("main"), svg = $("#trail"), path = $("#trailPath"), tip = $("#trailTip"), ink = $("#trailInk");
     const SKIP = ".trail, .hero__petals, .marquee";
     const BOX = "img, .split, .tile, .btn, .tabs button, .badge, .hero__scroll";
-    let marks = [], total = 0, len = 0, goal = 0, raf = 0, started = false;
+    let lengthAt = null, total = 0, len = 0, goal = 0, raf = 0, started = false;
 
     // Reveal animations move things with translateY: measure where they come to rest.
     const shift = new Map();
@@ -413,16 +438,6 @@
       add($(".marquee").getBoundingClientRect(), main, true);
       return out;
     }
-
-    // Smooth curve through points (Catmull-Rom -> cubic Bézier).
-    const smooth = (p) => {
-      let d = `M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}`;
-      for (let i = 0; i < p.length - 1; i++) {
-        const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
-        d += `C${(b[0] + (c[0] - a[0]) / 6).toFixed(1)} ${(b[1] + (c[1] - a[1]) / 6).toFixed(1)} ${(c[0] - (e[0] - b[0]) / 6).toFixed(1)} ${(c[1] - (e[1] - b[1]) / 6).toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)}`;
-      }
-      return d;
-    };
 
     function build() {
       shift.clear();
@@ -517,20 +532,11 @@
       path.setAttribute("d", smooth(pts.filter((p, i) => !i || p[0] !== pts[i - 1][0] || p[1] !== pts[i - 1][1])));
       total = path.getTotalLength();
       path.style.strokeDasharray = total;
-      // length -> furthest point down so far, to find how much to draw for a scroll position
-      marks = [];
-      let maxY = 0;
-      for (let d = 0; d <= total; d += 12) { maxY = Math.max(maxY, path.getPointAtLength(d).y); marks.push([d, maxY]); }
-      marks.push([total, Infinity]);
+      lengthAt = lengthAtY(path, total);
       len = Math.min(len, total);
       aim(true);
     }
 
-    const lengthAt = (y) => {
-      let lo = 0, hi = marks.length - 1;
-      while (lo < hi) { const mid = (lo + hi) >> 1; if (marks[mid][1] >= y) hi = mid; else lo = mid + 1; }
-      return marks[lo][0];
-    };
     const paint = () => {
       path.style.strokeDashoffset = total - len;
       const p = path.getPointAtLength(len);
@@ -545,7 +551,7 @@
       raf = len === goal ? 0 : requestAnimationFrame(tick);
     };
     function aim(jump) {
-      if (!marks.length) return;
+      if (!lengthAt) return;
       goal = !started ? 0 : reduceMotion ? total : lengthAt(innerHeight * 0.72 - main.getBoundingClientRect().top);
       if (jump || reduceMotion) { len = started ? goal : 0; paint(); return; }
       if (!raf) raf = requestAnimationFrame(tick);
@@ -558,6 +564,69 @@
     addEventListener("scroll", () => aim(false), { passive: true });
     build();
     return () => { started = true; aim(false); };
+  }
+
+  /* ---------- Experience timeline: a line drawn through the dots as the panel scrolls, same ink,
+     tip and easing as the trail. Built when the panel opens (its size goes from 0) or resizes. ---------- */
+  function timeline() {
+    const box = $(".tl"), body = box.closest(".viewer__body"), svg = $("#tl"), track = $("#tlTrack"), path = $("#tlPath"), tip = $("#tlTip"), ink = $("#tlInk");
+    let lengthAt = null, dots = [], total = 0, len = 0, goal = 0, raf = 0;
+
+    function build() {
+      const W = box.clientWidth, H = box.offsetHeight;
+      if (!H) { lengthAt = null; len = 0; return; } // panel closed: draw from the top again next time
+      dots = $$(".exp__dot", box).map((d) => {
+        const li = d.parentElement;
+        return { d, x: li.offsetLeft + d.offsetLeft + d.offsetWidth / 2, y: li.offsetTop + d.offsetTop + d.offsetHeight / 2 };
+      });
+      // Through every dot, swaying gently between them like the trail.
+      const amp = W < 600 ? 3 : 5, pts = [[dots[0].x, dots[0].y]];
+      for (let k = 1; k < dots.length; k++) {
+        const a = dots[k - 1], b = dots[k];
+        pts.push([(a.x + b.x) / 2 + (k % 2 ? amp : -amp), (a.y + b.y) / 2], [b.x, b.y]);
+      }
+      svg.setAttribute("width", W);
+      svg.setAttribute("height", H);
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      ink.setAttribute("y1", dots[0].y);
+      ink.setAttribute("y2", dots[dots.length - 1].y);
+      const d = smooth(pts);
+      track.setAttribute("d", d);
+      path.setAttribute("d", d);
+      total = path.getTotalLength();
+      path.style.strokeDasharray = total;
+      lengthAt = lengthAtY(path, total);
+      dots.forEach((p) => { p.at = lengthAt(p.y); });
+      len = Math.min(len, total);
+      aim(false);
+    }
+
+    const paint = () => {
+      path.style.strokeDashoffset = total - len;
+      const p = path.getPointAtLength(len);
+      tip.setAttribute("cx", p.x);
+      tip.setAttribute("cy", p.y);
+      svg.classList.toggle("is-drawn", len > 4);
+      dots.forEach((q) => q.d.classList.toggle("is-on", len > 4 && len >= q.at - 6));
+    };
+    const tick = () => {
+      len += (goal - len) * 0.12;
+      if (Math.abs(goal - len) < 0.5) len = goal;
+      paint();
+      raf = len === goal ? 0 : requestAnimationFrame(tick);
+    };
+    function aim() {
+      if (!lengthAt) return;
+      const atEnd = body.scrollTop + body.clientHeight >= body.scrollHeight - 2; // can't scroll further: finish it
+      const y = body.clientHeight * 0.72 - (box.getBoundingClientRect().top - body.getBoundingClientRect().top);
+      goal = reduceMotion || atEnd ? total : lengthAt(y);
+      if (reduceMotion) { len = goal; paint(); return; }
+      if (!raf) raf = requestAnimationFrame(tick);
+    }
+
+    new ResizeObserver(build).observe(box);
+    if (document.fonts) document.fonts.ready.then(build);
+    body.addEventListener("scroll", aim, { passive: true });
   }
 
   /* ---------- Copy to clipboard, flag the element for a moment ---------- */
@@ -597,6 +666,7 @@
   lightbox(); // before the panels: its Escape handler must run first
   viewer();
   infoPanels();
+  timeline();
   contactLinks();
   const startTrail = trail();
   loader(() => { startReveal(); startTrail(); });

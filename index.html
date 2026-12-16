@@ -55,7 +55,7 @@
       </svg>
     </div>
     <div class="hero__text">
-      <p class="eyebrow" data-reveal>Senior Graphic Designer · <span id="heroYears"></span></p>
+      <p class="eyebrow" data-reveal>Senior Graphic Designer</p>
       <h1 class="hero__title" aria-label="Pham Bich Ngoc"><span class="split" data-split>Pham</span> <span class="split" data-split>Bich</span> <span class="split split--accent" data-split>Ngoc</span></h1>
       <p class="hero__sign" data-reveal>zoune.megumi</p>
       <p class="hero__lead" id="heroLead" data-reveal></p>
@@ -175,7 +175,14 @@
       <div class="exp__head">
         <p class="exp__since" data-reveal></p>
       </div>
-      <ol class="exp__list" id="expList"></ol>
+      <!-- Timeline: line drawn through the dots as the panel scrolls; path built in main.js -->
+      <div class="tl">
+        <svg class="tl__line" id="tl" aria-hidden="true">
+          <defs><linearGradient id="tlInk" gradientUnits="userSpaceOnUse" x1="0" x2="0"><stop offset="0" style="stop-color: var(--navy)"/><stop offset="1" style="stop-color: var(--mustard)"/></linearGradient></defs>
+          <path class="tl__track" id="tlTrack"/><path class="tl__ink" id="tlPath"/><circle id="tlTip" r="4.5"/>
+        </svg>
+        <ol class="exp__list" id="expList"></ol>
+      </div>
     </section>
   </div>
 </div>

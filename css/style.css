@@ -308,10 +308,21 @@ main { position: relative; }
 .exp__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 40px; margin-bottom: clamp(30px, 4vw, 50px); }
 .exp__since { max-width: 400px; font-size: var(--fs-lead); color: var(--muted); text-wrap: balance; }
 .nowrap { white-space: nowrap; }
-.exp__list { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
-.exp__list li { position: relative; padding: 22px 22px 22px 0; border-bottom: 1px solid var(--line); }
-.exp__list li::before { content: ""; position: absolute; left: 0; top: -1px; width: 0; height: 2px; background: var(--coral); transition: width .6s var(--ease); }
-.exp__list li:hover::before { width: 60%; }
+/* Timeline (see timeline() in main.js): line down the middle, entries alternate left / right */
+.tl { position: relative; }
+.tl__line { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.tl__line path { fill: none; stroke-linecap: round; }
+.tl__track { stroke: var(--line); stroke-width: 1; }
+.tl__ink { stroke: url(#tlInk); stroke-width: 2; }
+.tl__line circle { fill: var(--coral); opacity: 0; transition: opacity .4s; }
+.tl__line.is-drawn circle { opacity: 1; }
+.exp__list { display: grid; grid-template-columns: 1fr 1fr; }
+.exp__list li { position: relative; grid-row: var(--r) / span 2; padding: 0 0 34px 52px; }
+.exp__list li:nth-child(odd) { grid-column: 1; padding: 0 52px 34px 0; text-align: right; }
+.exp__list li:nth-child(even) { grid-column: 2; }
+.exp__dot { position: absolute; z-index: 1; top: 3px; left: -8px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(3, 78, 128, .3); background: #fff; transition: background .4s, border-color .4s, scale .4s var(--ease); }
+.exp__list li:nth-child(odd) .exp__dot { left: auto; right: -8px; }
+.exp__dot.is-on { background: var(--coral); border-color: var(--coral); scale: 1.15; }
 .exp__years { font: 300 var(--fs-ui) var(--display); letter-spacing: .24em; color: var(--coral); }
 .exp__company { margin-top: 6px; font: 400 var(--fs-h4)/1.2 var(--display); letter-spacing: .03em; text-transform: uppercase; color: var(--navy); }
 .exp__role { margin-top: 2px; font-size: var(--fs-text); color: var(--muted); }
@@ -385,7 +396,6 @@ main { position: relative; }
   .about__photo { width: min(100%, 480px); }
   .about__photo::before { inset: -3000px -3000px -28px; } /* full-width band from the section top to just under the photo */
   .about__cols { grid-template-columns: 1fr 1fr; }
-  .exp__list { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 760px) {
   :root { --nav-h: 68px; }
@@ -418,7 +428,10 @@ main { position: relative; }
   @keyframes tileInX { from { opacity: 0; transform: translateX(40px); filter: blur(6px); } }
   .strip .more { top: 50%; bottom: auto; padding: 8px; transform: translateY(-50%); }
   .tile__cap { display: none; }
-  .exp__list li { padding-right: 12px; }
+  /* Timeline: one column, line down the left edge */
+  .exp__list { grid-template-columns: 1fr; }
+  .exp__list li:nth-child(n) { grid-column: 1; grid-row: auto; padding: 0 0 26px 34px; text-align: left; }
+  .exp__list li:nth-child(n) .exp__dot { left: 2px; right: auto; }
   .gallery { columns: 2 140px; column-gap: 10px; }
   .gallery .tile { margin-bottom: 10px; }
   .gallery[data-n="1"] { columns: 1; }
