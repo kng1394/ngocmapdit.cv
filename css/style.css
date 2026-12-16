@@ -255,7 +255,9 @@ main { position: relative; }
    a piece is at most (100svh - 300px) tall, so on short screens the grid narrows instead of cropping wider. */
 .strip { width: 100%; display: grid; justify-items: center; }
 .work__grid { --gap: 18px; width: 100%; max-width: calc((100svh - 300px) * .8 * 3 + var(--gap) * 2); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
-.work__grid .tile img { aspect-ratio: 4/5; object-fit: cover; object-position: top; }
+.work__grid .tile img { aspect-ratio: 4/5; object-fit: cover; object-position: var(--pos, center); }
+.work__grid .tile--contain { background: #fff; }
+.work__grid .tile--contain img { object-fit: contain; padding: 5%; }
 .js .work__grid .tile { opacity: 0; }
 .work__grid.is-in .tile { opacity: 1; animation: tileIn .8s var(--ease) both; animation-delay: var(--d, 0ms); }
 @keyframes tileIn { from { opacity: 0; transform: translateY(30px); filter: blur(6px); } }

@@ -50,11 +50,12 @@ window.SITE = {
     { years: "2012 — 2014", role: "Graphic Designer", company: "CROP Creative" }
   ],
 
-  // Each category is one tab. The tab shows 6 pieces: the 1st image of every project,
-  // then the 2nd, and so on. "See all" opens every image of the category.
+  // Each category is one tab. `featured` picks the 3 thumbnails shown on the tab
+  // ("project-id/image", or { pick, pos, fit } to adjust 4:5 framing). "See all" opens every image.
   categories: [
     {
       id: "poster", title: "Poster",
+      featured: ["em-va-trinh/01", "tai-sinh/01", "thoi-hoa-dai/01"],
       projects: [
         { id: "em-va-trinh", type: "KV Poster", title: "Em và Trịnh", client: "Music Video / OST", images: ["01", "02", "03", "04"] },
         { id: "tai-sinh", type: "Film Poster · Teaser & Character", title: "Tái Sinh", client: "Galaxy Play", images: ["01", "02", "03", "04", "05", "06", "07"] },
@@ -65,6 +66,7 @@ window.SITE = {
     },
     {
       id: "illustration", title: "Illustration",
+      featured: ["wedding-cards/01", "ha-ba-hoi-comic/08", "shark-tank-comic/01"],
       projects: [
         { id: "wedding-cards", type: "Illustration", title: "Wedding Cards", client: "Save the Date", images: ["01", "02"] },
         { id: "galaxy-play-illustration", type: "Illustration", title: "Galaxy Play", client: "Galaxy Play", images: ["01", "02", "03", "04", "05", "06"] },
@@ -75,6 +77,7 @@ window.SITE = {
     },
     {
       id: "event", title: "Event",
+      featured: [{ pick: "21-nam-nho-trinh/03", pos: "38% 50%" }, "original-series-showcase/01", "original-series-showcase/02"],
       projects: [
         { id: "21-nam-nho-trinh", type: "Event", title: "21 Năm Nhớ Trịnh Công Sơn", client: "Galaxy Play", images: ["01", "02", "03", "04", "05"] },
         { id: "original-series-showcase", type: "Event", title: "Original Series Showcase", client: "Galaxy Play", images: ["01", "02", "03", "04", "05"] }
@@ -82,6 +85,7 @@ window.SITE = {
     },
     {
       id: "social-media", title: "Social Media",
+      featured: ["galaxy-play-social/01", "shark-tank-social/02", "hanh-ly-tinh-yeu-social/01"],
       projects: [
         { id: "galaxy-play-social", type: "Social Media", title: "Galaxy Play", client: "Galaxy Play", images: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14"] },
         { id: "shark-tank-social", type: "Banner", title: "Shark Tank Việt Nam", client: "TVHub", images: ["01", "02", "03", "04", "05", "06", "07", "08"] },
@@ -94,12 +98,18 @@ window.SITE = {
     },
     {
       id: "infographic", title: "Infographic",
+      featured: [
+        { pick: "shark-tank-infographic/01", pos: "top" },
+        { pick: "shark-tank-infographic/05", pos: "top" },
+        { pick: "shark-tank-infographic/06", pos: "top" }
+      ],
       projects: [
         { id: "shark-tank-infographic", type: "Infographic", title: "Shark Tank Việt Nam", client: "TVHub", images: ["01", "02", "03", "04", "05", "06", "07", "08"] }
       ]
     },
     {
       id: "advertisement", title: "Advertisement",
+      featured: ["the-craft-house/01", "nam-tuoi-cuoi-wobbler/02", "nam-tuoi-cuoi-wobbler/03"],
       projects: [
         { id: "the-craft-house", type: "Decoration", title: "The Craft House", client: "The Craft House", images: ["01"] },
         { id: "nam-tuoi-cuoi-leaflet", type: "Leaflet", title: "Nấm Tươi Cười", client: "VCHub", images: ["01", "02", "03"] },
@@ -109,9 +119,10 @@ window.SITE = {
     },
     {
       id: "packaging", title: "Packaging",
+      featured: [{ pick: "nestle/02", fit: "contain" }, { pick: "khom-le-gia/04", pos: "53% 54%" }, "everboards/02"],
       projects: [
         { id: "nestle", type: "Packaging", title: "Bánh Quy Kem Sữa Tươi", client: "Nestlé", images: ["01", "02"] },
-        { id: "khom-le-gia", type: "Packaging", title: "Khóm Lê Gia", client: "VCHub", images: ["01", "02", "03", "04", "05"] },
+        { id: "khom-le-gia", type: "Packaging", title: "Khóm Lê Gia", client: "VCHub", images: ["03", "01", "04", "02", "05"] },
         { id: "everboards", type: "Magnet", title: "Everboards Vietnam", client: "Saigon Cube", images: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11"] },
         { id: "tiem-banh-hat-tieu", type: "Packaging", title: "Tiệm Bánh Hạt Tiêu", client: "Tiệm Bánh Hạt Tiêu", images: ["01", "02", "03", "04"] }
       ]

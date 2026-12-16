@@ -39,12 +39,21 @@
     return b;
   }
 
-  // Pieces shown in a tab: 1st image of every project, then the 2nd, ... up to FEATURED.
+  // Pieces shown in a tab: curated `c.featured` picks, or 1st image of every project as fallback.
   const FEATURED = 3;
   function featured(c) {
+    if (c.featured) {
+      return c.featured.map((f) => {
+        const item = typeof f === "string" ? { pick: f } : f;
+        const [pid, name] = item.pick.split("/");
+        const p = projects.get(pid);
+        const i = p ? p.images.indexOf(name) : -1;
+        return p && i >= 0 ? { p, i, pos: item.pos, fit: item.fit } : null;
+      }).filter(Boolean).slice(0, FEATURED);
+    }
     const out = [];
     for (let k = 0; out.length < FEATURED; k++) {
-      const row = c.projects.filter((p) => k < p.images.length).map((p) => [p, k]);
+      const row = c.projects.filter((p) => k < p.images.length).map((p) => ({ p, i: k }));
       if (!row.length) break;
       out.push(...row.slice(0, FEATURED - out.length));
     }
@@ -115,7 +124,13 @@
       const c = S.categories[k];
       tabs.forEach((t, j) => { t.setAttribute("aria-selected", j === k); t.tabIndex = j === k ? 0 : -1; });
       panel.setAttribute("aria-labelledby", tabs[k].id);
-      grid.replaceChildren(...featured(c).map(([p, i], n) => { const t = tile(p, i, true); t.style.setProperty("--d", `${n * 70}ms`); return t; }));
+      grid.replaceChildren(...featured(c).map(({ p, i, pos, fit }, n) => {
+        const t = tile(p, i, true);
+        t.style.setProperty("--d", `${n * 70}ms`);
+        if (pos) t.style.setProperty("--pos", pos);
+        if (fit === "contain") t.classList.add("tile--contain");
+        return t;
+      }));
       grid.scrollLeft = 0;
       stripHint();
       const total = workCount(c);
